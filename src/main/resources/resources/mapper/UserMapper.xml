@@ -4,4 +4,7 @@
     <select id="selectByUsername" resultType="com.example.bokesingle.entity.User">
         SELECT * FROM user WHERE username = #{username}
     </select>
+    <select id="selectByEmailUsername" resultType="com.example.bokesingle.entity.User">
+        SELECT * FROM user WHERE email = #{email}
+    </select>
 </mapper>

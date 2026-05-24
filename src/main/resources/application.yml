@@ -5,14 +5,29 @@ spring:
     password: Root@123456
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+jackson:
+  time-zone: Asia/Shanghai
+  data-format: yyyy-MM-dd HH:mm:ss
+
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     db-config:
       id-type: auto
+      table-prefix: tbl_
+  mapper-locations: classpath*:mapper/**/*.xml
 
 # JWT 密钥
 jwt:
   secret: mySecretKey1234567890abcdefghijklmnopqrstuvwxyz1234
   expire: 86400000
+
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+      path: /swagger-ui.html
+      enabled: true
